@@ -142,10 +142,13 @@ class Run:
 
     def security(self, repo: str, info: dict, entry: dict | None = None) -> None:
         public = info.get("visibility") == "public"
-        if not public and self.plan == "free":
+        if not public:
+            # Secret Protection and Code Security are billed per active committer on private and internal repositories,
+            # also on the enterprise plan. The owner is not buying them now (2026-12-06), so private repositories get the
+            # free features only. The enterprise's "Kokeb Labs private" configuration agrees (kokeb-labs/enterprise).
             self.dependabot(repo)
-            print("  security  private repository on GitHub Free: Dependabot only (secret scanning, private vulnerability "
-                  "reporting and code scanning need a paid plan there)")
+            print("  security  private repository: Dependabot only (secret scanning and code scanning are paid "
+                  "per committer there and not bought)")
             return
         saa = info.get("security_and_analysis") or {}
         want_saa = {}
