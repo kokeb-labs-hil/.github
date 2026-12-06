@@ -29,14 +29,14 @@
           "description": "HIL lab tool catalogue: reviewed entries; the lab's publisher signs approved merges.",
           "topics": ["kokeb-labs", "hil", "tuf", "supply-chain"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         },
         "hil-deck": {
           "kind": "app",
           "description": "HIL Deck: the desktop and web app for hardware-in-the-loop stations (the hub lives in hil-infrastructure).",
           "topics": ["kokeb-labs", "hil", "tauri", "desktop-app", "pwa"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         }
       }
     }
