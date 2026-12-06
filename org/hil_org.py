@@ -141,9 +141,10 @@ class Run:
             self.gh.write(f"repos/{self.org}/{repo}/automated-security-fixes", "PUT")
 
     def security(self, repo: str, info: dict, entry: dict | None = None) -> None:
-        if info.get("visibility") != "public":
+        public = info.get("visibility") == "public"
+        if not public and self.plan == "free":
             self.dependabot(repo)
-            print("  security  private repository: Dependabot only (secret scanning, private vulnerability "
+            print("  security  private repository on GitHub Free: Dependabot only (secret scanning, private vulnerability "
                   "reporting and code scanning need a paid plan there)")
             return
         saa = info.get("security_and_analysis") or {}
@@ -153,14 +154,26 @@ class Run:
                 want_saa[feat] = {"status": "enabled"}
         if want_saa:
             self.change(repo, "security", "turn on " + ", ".join(want_saa))
-            self.gh.write(f"repos/{self.org}/{repo}", "PATCH", {"security_and_analysis": want_saa})
+            try:
+                self.gh.write(f"repos/{self.org}/{repo}", "PATCH", {"security_and_analysis": want_saa})
+            except Exception as e:          # private repositories need the enterprise's Secret Protection licence
+                print(f"  security  could not turn on {', '.join(want_saa)}: {str(e)[:160]} (private repositories need Secret Protection)")
         self.dependabot(repo)
+        if not public:                       # GitHub offers private vulnerability reporting on public repositories only
+            return self.code_scanning(repo, entry, public)
         pvr = self.gh.call(f"repos/{self.org}/{repo}/private-vulnerability-reporting", ok_missing=True) or {}
         if not pvr.get("enabled"):
             self.change(repo, "security", "turn on private vulnerability reporting")
             # Right after a repository goes public the endpoint can answer 422 for a few seconds.
             self.gh.write_retry(f"repos/{self.org}/{repo}/private-vulnerability-reporting", "PUT")
-        cs = self.gh.call(f"repos/{self.org}/{repo}/code-scanning/default-setup", ok_missing=True) or {}
+        self.code_scanning(repo, entry, public)
+
+    def code_scanning(self, repo: str, entry: dict | None, public: bool) -> None:
+        try:
+            cs = self.gh.call(f"repos/{self.org}/{repo}/code-scanning/default-setup", ok_missing=True) or {}
+        except Exception as e:               # private repositories need the enterprise's Code Security licence
+            print(f"  security  code scanning not available: {str(e)[:160]}")
+            return
         # "code_scanning": "advanced" in the entry: the repository runs its own CodeQL workflow, and turning the
         # default setup on next to it would double the analysis and fight over the same results.
         if (entry or {}).get("code_scanning") == "advanced":
@@ -170,7 +183,7 @@ class Run:
             try:
                 self.gh.write(f"repos/{self.org}/{repo}/code-scanning/default-setup", "PATCH",
                               {"state": "configured", "query_suite": "default"})
-            except RuntimeError as err:  # no supported language yet (for example a docs-only repository)
+            except Exception as err:  # no supported language yet (a docs-only repository), or no Code Security licence
                 print(f"  security  code scanning not enabled: {err}")
 
     # -- organisation settings ---------------------------------------------------------------------------------
@@ -275,7 +288,7 @@ class Run:
         return sets
 
     def rulesets(self, repo: str, info: dict, entry: dict, policy: dict) -> None:
-        if info.get("visibility") != "public":
+        if info.get("visibility") != "public" and self.plan == "free":
             print("  rulesets  skipped: GitHub Free enforces rulesets on public repositories only")
             return
         existing = {r["name"]: r["id"] for r in self.gh.call(f"repos/{self.org}/{repo}/rulesets") or []}
