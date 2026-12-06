@@ -1,0 +1,44 @@
+{
+  "_comment": "The organization entry in the format of kokeb-labs/.github/org/repos.json: its profile, the extra Actions patterns it allows besides its own repositories, and one entry per repository. required_checks overrides policy.default_required_checks; [] means no required check yet (a repository gets [\"gate\"] once its CI ends in a job named gate). No email fields: the public contact is the security policy, not an address.",
+  "orgs": {
+    "kokeb-labs-hil": {
+      "profile": {
+        "name": "Kokeb Labs HIL",
+        "description": "Hardware-in-the-loop stations, their software, the tool depot and the HIL Deck app.",
+        "blog": "https://kokeb-labs.github.io"
+      },
+      "actions_patterns": [],
+      "repos": {
+        ".github": {
+          "kind": "meta",
+          "description": "Kokeb Labs HIL organization profile, community files, issue and pull request templates, and settings as code.",
+          "topics": ["kokeb-labs", "hil", "community"],
+          "homepage": "",
+          "discussions": true,
+          "required_checks": ["gate"]
+        },
+        "hil-infrastructure": {
+          "kind": "station",
+          "description": "Agentic HIL station platform: IO abstraction, manifests, routines, daemon, MCP, updates and the hub.",
+          "topics": ["kokeb-labs", "hil", "hardware-in-the-loop", "embedded", "test-automation", "mcp", "python"],
+          "homepage": "",
+          "required_checks": []
+        },
+        "hil-depot": {
+          "kind": "catalogue",
+          "description": "HIL lab tool catalogue: reviewed entries; the lab's publisher signs approved merges.",
+          "topics": ["kokeb-labs", "hil", "tuf", "supply-chain"],
+          "homepage": "",
+          "required_checks": []
+        },
+        "hil-deck": {
+          "kind": "app",
+          "description": "HIL Deck: the desktop and web app for hardware-in-the-loop stations (the hub lives in hil-infrastructure).",
+          "topics": ["kokeb-labs", "hil", "tauri", "desktop-app", "pwa"],
+          "homepage": "",
+          "required_checks": []
+        }
+      }
+    }
+  }
+}

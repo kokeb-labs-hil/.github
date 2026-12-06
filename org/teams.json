@@ -1,0 +1,24 @@
+{
+  "_comment": "The organization's teams. They mirror the tailnet groups in hil-infrastructure/deploy/tailnet/policy.hujson, so joining or leaving the lab changes both in one checklist (hil-infrastructure/docs/team-access.md). Base permission is none: a member with no team sees no repository. repos: the role on every repository in repos.json, unless repo_roles overrides it. Roles: read, triage, write, maintain, admin. Membership is not kept here (it names people): an owner adds people in the UI or with the command in APPLY.md.",
+  "teams": {
+    "hil-admins": {
+      "description": "Lab admins (tailnet Owner and Admin roles): admin on every HIL repository.",
+      "tailnet": "autogroup:owner, autogroup:admin",
+      "privacy": "closed",
+      "repos": "admin"
+    },
+    "hil-maintainers": {
+      "description": "Maintainers on every station (tailnet group:hil-maintainers): merge, triage, releases.",
+      "tailnet": "group:hil-maintainers",
+      "privacy": "closed",
+      "repos": "maintain"
+    },
+    "hil-devs": {
+      "description": "Developers (tailnet group:hil-devs): branches, pull requests and reviews.",
+      "tailnet": "group:hil-devs",
+      "privacy": "closed",
+      "repos": "write",
+      "repo_roles": {".github": "triage"}
+    }
+  }
+}

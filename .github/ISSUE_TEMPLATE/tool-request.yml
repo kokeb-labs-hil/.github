@@ -1,0 +1,53 @@
+name: Tool request
+description: Ask for a tool or driver the stations do not have yet (delivered through the depot).
+labels: ["tool-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tools reach stations only as reviewed entries in hil-depot. Someone with a vendor login downloads the tool
+        and runs `tools/new-entry`; agents never download vendor tools themselves.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      placeholder: STM32CubeProgrammer 2.23.0
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Which board, kit or test needs it
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Station architecture
+      multiple: true
+      options:
+        - x86_64
+        - aarch64
+    validations:
+      required: true
+  - type: dropdown
+    id: runs_in
+    attributes:
+      label: How it runs
+      description: Host tools need the owner's signature as well.
+      options:
+        - Unprivileged, in the toolbox
+        - Must be installed as root on the station (host)
+        - Not sure
+  - type: input
+    id: source
+    attributes:
+      label: Vendor download page
+      description: The vendor's own page, not a mirror.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: A link to the licence terms, if you know them.

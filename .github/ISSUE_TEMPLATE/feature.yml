@@ -1,0 +1,43 @@
+name: Feature request
+description: A new capability or a change to how something works.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Stations (daemon, gateway, MCP, dashboard)
+        - Hub
+        - HIL Deck
+        - Depot
+        - Updates or station image
+        - CI or tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - label: Changes what a station may do to hardware (limits, leases, approvals)
+        - label: Changes signing, updates or who can do what
+        - label: Needs both the hub and the Deck

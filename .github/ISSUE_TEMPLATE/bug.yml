@@ -1,0 +1,64 @@
+name: Bug report
+description: The software builds wrong, behaves wrong or crashes.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go through private vulnerability reporting, not an issue. See SECURITY.md.
+        A station or board that misbehaves physically has its own form.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Station daemon, CLI or gateway (hild, hilctl)
+        - MCP server or agents
+        - Station dashboard
+        - Hub (hil-hub)
+        - HIL Deck (web UI or desktop app)
+        - Depot (client, publisher, entry checks)
+        - Updates or station image
+        - CI or tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, including error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands, configuration and the smallest case that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`/opt/hil/VERSION` on a station, the Deck's version, or a commit."
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Station name, or your OS for the Deck.
+      placeholder: hil-pi-4, or macOS 15
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Journal lines, service log or CI log excerpt. Remove tokens and addresses.
+      render: text

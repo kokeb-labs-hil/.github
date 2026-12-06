@@ -1,0 +1,65 @@
+name: Station or hardware problem
+description: A station, module or board misbehaves, drops off the network or will not come up.
+labels: ["station"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If anything could be unsafe (heat, smoke, a motor or arm moving when it should not), cut power first and
+        say so below. Do not raise limits or mark signals verified to work around a problem.
+  - type: input
+    id: station
+    attributes:
+      label: Station
+      placeholder: hil-pi-4
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board, module or signal
+      description: The board under test, or the relay board, arm, camera or USB module involved.
+      placeholder: relay board ch3, ArmPi servo 2, camera 1
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - Station offline or not reachable on the tailnet
+        - Station will not boot or update
+        - Module missing or offline (USB, serial, camera)
+        - Signal does the wrong thing (power, reset, boot pin, GPIO, analog)
+        - Arm or motion problem
+        - Board under test will not flash or boot
+        - Lease, lock or approval stuck
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - No safety concern
+        - Possible safety concern; power was cut
+        - Possible safety concern; power is still on
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw, and when (time and time zone).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Station version
+      description: "`/opt/hil/VERSION` on the station, if you can read it."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Journal, logs or photos
+      description: "`hilctl journal` lines, `journalctl -u hild` excerpt, a camera frame. Remove tokens and addresses."
+      render: text
