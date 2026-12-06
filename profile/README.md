@@ -10,7 +10,24 @@ power, reset them, set boot pins, read their serial console and watch them with 
 use the stations to flash and test firmware on real hardware, through one controlled layer that leases each board
 to one user at a time, checks every action against the board's limits and records it in a journal.
 
-*Part of [Kokeb Labs](https://github.com/kokeb-labs). Kokeb (ኮከብ) means "star" in Amharic.*
+![Access: members only](https://img.shields.io/badge/access-members%20only-lightgrey)
+![Interface: MCP](https://img.shields.io/badge/agents-MCP-informational)
+
+[Station software](https://github.com/kokeb-labs-hil/hil-infrastructure) ·
+[Tool depot](https://github.com/kokeb-labs-hil/hil-depot) · [HIL Deck](https://github.com/kokeb-labs-hil/hil-deck) ·
+[Portal](https://kokeb-labs.github.io/)
+
+*Kokeb Labs HIL is the hardware-in-the-loop product line of [Kokeb Labs](https://github.com/kokeb-labs). Kokeb (ኮከብ)
+means "star" in Amharic.*
+
+## The Kokeb Labs family
+
+| Organisation | What it holds |
+| --- | --- |
+| [Kokeb Labs Platform](https://github.com/kokeb-labs) | Handbook, CI, templates and the portal; the engineering standard these repositories follow |
+| [Kokeb Labs Drivers](https://github.com/kokeb-labs-drivers) | Chip drivers and MCU ports: the firmware the stations test |
+| [Kokeb Labs Open Boards](https://github.com/kokeb-labs-open-boards) | Open boards and KiCad libraries: the hardware the stations hold |
+| **Kokeb Labs HIL** | You are here: stations, the Deck app and the tool depot |
 
 ## What is here
 
@@ -21,7 +38,8 @@ to one user at a time, checks every action against the board's limits and record
 | [`hil-deck`](https://github.com/kokeb-labs-hil/hil-deck) | HIL Deck, the app for people: fleet board, each station's boards, decisions waiting on a person, who may do what. Desktop (Linux, macOS, Windows) or browser; it talks to the hub, and updates come from the lab, not from GitHub |
 | [`.github`](https://github.com/kokeb-labs-hil/.github) | This page, the community files every repository inherits, and the organisation's settings as code |
 
-The repositories are private. Members of the organisation can open them.
+The repositories are private: the links open for members of the organisation and show a not-found page to everyone
+else.
 
 ## How the pieces fit
 
@@ -48,16 +66,16 @@ The repositories are private. Members of the organisation can open them.
 ## Get access
 
 1. Ask a lab admin. You need a GitHub account with two-factor authentication turned on.
-2. The admin invites you to this organisation and adds you to one team. Teams match the lab's tailnet groups:
+2. The admin invites you to this organisation and adds you to one team:
 
-   | Team | Can | Tailnet group |
-   | --- | --- | --- |
-   | `hil-devs` | Write on the HIL repositories: branches, pull requests, reviews | `group:hil-devs` |
-   | `hil-maintainers` | Also merge, manage issues and releases | `group:hil-maintainers` |
-   | `hil-admins` | Admin on the repositories | lab admins (Owner and Admin roles) |
+   | Team | Can |
+   | --- | --- |
+   | `hil-devs` | Write on the HIL repositories: branches, pull requests, reviews |
+   | `hil-maintainers` | Also merge, manage issues and releases |
+   | `hil-admins` | Admin on the repositories |
 
-3. Station and depot access on the tailnet is a separate step; `hil-infrastructure/docs/team-access.md` has the
-   join and leave checklists.
+3. Access to the stations and the depot is a separate step the admin walks you through; the join and leave
+   checklists are in the `hil-infrastructure` repository.
 
 ## Get involved
 
@@ -67,6 +85,9 @@ The repositories are private. Members of the organisation can open them.
 | Report a station or hardware problem | The **Station or hardware problem** form |
 | Ask for a tool on the stations | The **Tool request** form in `hil-depot` |
 | Contribute a change | [Contributing](https://github.com/kokeb-labs-hil/.github/blob/main/CONTRIBUTING.md) |
-| Report a vulnerability | Privately, as the [security policy](https://github.com/kokeb-labs-hil/.github/blob/main/SECURITY.md) says |
 
-Never report a vulnerability in a public issue.
+## Security
+
+Report a vulnerability privately, as the [security policy](https://github.com/kokeb-labs-hil/.github/blob/main/SECURITY.md)
+says. Never report one in a public issue. Station access is by invitation and every action on a station is
+journaled.
