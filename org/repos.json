@@ -7,7 +7,7 @@
         "description": "Hardware-in-the-loop stations, their software, the tool depot and the HIL Deck app.",
         "blog": "https://kokeb-labs.github.io"
       },
-      "actions_patterns": [],
+      "actions_patterns": ["kokeb-labs/*"],
       "repos": {
         ".github": {
           "kind": "meta",

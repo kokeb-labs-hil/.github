@@ -1,24 +1,26 @@
 {
-  "_comment": "The Actions policy of kokeb-labs-hil, in the format of kokeb-labs/.github/org/actions-allowlist.json. Only these third-party actions can run, besides GitHub-owned actions, kokeb-labs-hil/* and the actions_patterns in repos.json; every action must be pinned to a full commit SHA. Verified creators stay off, as in kokeb-labs. Add an entry by pull request with the checklist in org/README.md; an owner runs hil_org.py --section actions --apply after merging.",
-  "github_owned_allowed": true,
-  "verified_allowed": false,
-  "sha_pinning_required": true,
-  "actions": [
-    {"action": "astral-sh/setup-uv", "used_by": "hil-infrastructure ci, hub-ci, nightly-cve; hil-deck release (ui-archive, manifest)",
-     "kind": "node24", "why": "Installs uv, by Astral (the uv authors), for the Python tests, SBOM and packaging.",
-     "permissions": "contents: read (contents: write, id-token: write, attestations: write in hil-deck release jobs)",
-     "pinned": "1db35dd8eee11c5894872e0b383ae6c406cf738d v10.4.0", "reviewed": "2026-12-05"},
-    {"action": "dtolnay/rust-toolchain", "used_by": "hil-deck release (build)", "kind": "composite",
-     "why": "Installs the Rust toolchain for the Tauri desktop build; a thin wrapper over rustup, could become a run: step.",
-     "permissions": "contents: write, id-token: write, attestations: write (job), no secrets passed",
-     "pinned": "39008827e6b4319a349e9a42dfc90579dd25f1ca stable branch head, not a release tag", "reviewed": "2026-12-05"},
-    {"action": "Swatinem/rust-cache", "used_by": "hil-deck release (build)", "kind": "node24",
-     "why": "Caches cargo registry and target directories between release builds.",
-     "permissions": "contents: write, id-token: write, attestations: write (job), no secrets passed",
-     "pinned": "d1527c8f67ef9af357290475d4af4b0fab8f12e0 v2.9.3", "reviewed": "2026-12-05"},
-    {"action": "tauri-apps/tauri-action", "used_by": "hil-deck release (build)", "kind": "node24",
-     "why": "The Tauri team's action: builds and uploads the desktop packages for Linux, macOS and Windows into the draft release.",
-     "permissions": "contents: write (job); receives GITHUB_TOKEN, the Tauri updater signing key and the Apple signing secrets",
-     "pinned": "1deb371b0cd8bd54025b384f1cd735e725c4060f action-v1.0.0", "reviewed": "2026-12-05"}
-  ]
+ "_comment": "The Actions policy of kokeb-labs-hil, in the format of kokeb-labs/.github/org/actions-allowlist.json. Only these third-party actions can run, besides GitHub-owned actions, kokeb-labs-hil/* and the actions_patterns in repos.json; every action must be pinned to a full commit SHA. Verified creators stay off, as in kokeb-labs. Add an entry by pull request with the checklist in org/README.md; an owner runs hil_org.py --section actions --apply after merging.",
+ "github_owned_allowed": true,
+ "verified_allowed": false,
+ "sha_pinning_required": true,
+ "actions": [
+  {
+   "action": "tauri-apps/tauri-action",
+   "used_by": "hil-deck release (build)",
+   "kind": "node24",
+   "why": "The Tauri team's action: builds and uploads the desktop packages for Linux, macOS and Windows into the draft release.",
+   "permissions": "contents: write (job); receives GITHUB_TOKEN, the Tauri updater signing key and the Apple signing secrets",
+   "pinned": "1deb371b0cd8bd54025b384f1cd735e725c4060f action-v1.0.0",
+   "reviewed": "2026-12-05"
+  },
+  {
+   "action": "DavidAnson/markdownlint-cli2-action",
+   "used_by": "kokeb-labs/ci-tools ru-repo-checks (called by every HIL repo)",
+   "kind": "node24",
+   "why": "Markdown lint inside the shared repo checks; the same entry kokeb-labs allows.",
+   "permissions": "contents: read",
+   "pinned": "pinned inside kokeb-labs/ci-tools",
+   "reviewed": "2026-12-05"
+  }
+ ]
 }
