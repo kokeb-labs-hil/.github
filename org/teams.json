@@ -1,5 +1,5 @@
 {
-  "_comment": "The organization's teams. They mirror the tailnet groups in hil-infrastructure/deploy/tailnet/policy.hujson, so joining or leaving the lab changes both in one checklist (hil-infrastructure/docs/team-access.md). Base permission is none: a member with no team sees no repository. repos: the role on every repository in repos.json, unless repo_roles overrides it. Roles: read, triage, write, maintain, admin. Membership is not kept here (it names people): an owner adds people in the UI or with the command in APPLY.md.",
+  "_comment": "The organization's teams. They mirror the tailnet groups in hil-infrastructure/deploy/tailnet/policy.hujson, so joining or leaving the lab changes both in one checklist (hil-infrastructure/docs/team-access.md). Base permission is none: a member with no team sees no repository. repos: the role on every repository in repos.json, unless repo_roles overrides it. Roles: read, triage, write, maintain, admin. Membership is not kept here (it names people): an owner adds people in the UI or with: gh api -X PUT orgs/kokeb-labs-hil/teams/<team>/memberships/<login> -f role=member.",
   "teams": {
     "hil-admins": {
       "description": "Lab admins (tailnet Owner and Admin roles): admin on every HIL repository.",
