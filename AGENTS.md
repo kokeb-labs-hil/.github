@@ -15,4 +15,5 @@
 - Markdown: markdownlint with line length 120 (tables and code blocks exempt).
 - Python: `python3 -m py_compile org/hil_org.py`.
 - JSON and YAML: `python3 -m json.tool` on `org/*.json` and `org/rulesets/*.json`; yamllint on `.github/`.
-- Commits are signed off (`git commit -s`). No attribution lines other than the sign-off.
+- Commits from outside contributors are signed off (`git commit -s`); members' own commits need none. No
+  attribution lines other than that sign-off.
