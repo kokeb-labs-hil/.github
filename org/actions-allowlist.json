@@ -21,6 +21,15 @@
    "permissions": "contents: read",
    "pinned": "pinned inside kokeb-labs/ci-tools",
    "reviewed": "2026-12-05"
+  },
+  {
+   "action": "tailscale/gitops-acl-action",
+   "used_by": "hil-infrastructure tailnet-policy (test on pull requests, apply on main when TAILNET_GITOPS is on)",
+   "kind": "composite",
+   "why": "Tailscale's own action: tests and applies the tailnet policy file; its inner step is actions/setup-go.",
+   "permissions": "contents: read (job); receives the Tailscale OAuth client ID and secret and the tailnet name",
+   "pinned": "5a4a17f5708e9bf96f4ee915a95e9f83c2eebe1a v1.5.2",
+   "reviewed": "2026-12-13"
   }
  ]
 }
