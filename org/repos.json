@@ -11,30 +11,37 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs HIL organization profile, community files, issue and pull request templates, and settings as code.",
-          "topics": ["kokeb-labs", "hil", "community"],
+          "description": "Organization profile, community health files, templates and settings-as-code for Kokeb Labs HIL.",
+          "topics": ["community"],
           "homepage": "",
           "discussions": true,
           "required_checks": ["gate"]
         },
         "hil-infrastructure": {
           "kind": "station",
-          "description": "Agentic HIL station platform: IO abstraction, manifests, routines, daemon, MCP, updates and the hub.",
-          "topics": ["kokeb-labs", "hil", "hardware-in-the-loop", "embedded", "test-automation", "mcp", "python"],
+          "description": "HIL station software: hardware daemon, leases and safety gates, MCP server for agents, signed updates and the hub.",
+          "topics": ["tool", "linux", "python"],
           "homepage": "",
           "required_checks": []
         },
         "hil-depot": {
           "kind": "catalogue",
-          "description": "HIL lab tool catalogue: reviewed entries; the lab's publisher signs approved merges.",
-          "topics": ["kokeb-labs", "hil", "tuf", "supply-chain"],
+          "description": "Catalogue of reviewed tool entries for HIL stations; the lab's publisher signs approved merges.",
+          "topics": ["tool"],
           "homepage": "",
           "required_checks": []
         },
         "hil-deck": {
           "kind": "app",
-          "description": "HIL Deck: the desktop and web app for hardware-in-the-loop stations (the hub lives in hil-infrastructure).",
-          "topics": ["kokeb-labs", "hil", "tauri", "desktop-app", "pwa"],
+          "description": "HIL Deck: desktop and browser app to watch HIL stations, approve actions and hand work to agents.",
+          "topics": ["app"],
+          "homepage": "",
+          "required_checks": []
+        },
+        "hil-pusher": {
+          "kind": "firmware",
+          "description": "HIL Pusher prototype: ESP32-C6 servo that presses a bench button, with text protocol, Python tools and MCP server.",
+          "topics": ["firmware", "esp32", "motor", "usb"],
           "homepage": "",
           "required_checks": []
         }
