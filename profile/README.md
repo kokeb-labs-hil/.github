@@ -1,72 +1,68 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark-dark.svg">
-  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark.svg" alt="" width="96" height="96">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/banner-kokeb-labs-hil.dark.svg">
+  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/banner-kokeb-labs-hil.svg"
+    width="100%" alt="Kokeb Labs HIL: real hardware that people and agents can share safely.">
 </picture>
 
-# Kokeb Labs HIL
+<p align="center">
+  <a href="https://github.com/kokeb-labs">Kokeb Labs</a> ·
+  <a href="https://github.com/kokeb-labs-platform">Platform</a> ·
+  <a href="https://github.com/kokeb-labs-drivers">Drivers</a> ·
+  <a href="https://github.com/kokeb-labs-boards">Boards</a> ·
+  <b>HIL</b> ·
+  <a href="https://github.com/kokeb-labs-robotics">Robotics</a>
+</p>
 
-Hardware-in-the-loop for Kokeb Labs. A HIL station is a small computer wired to real boards: it can switch their
-power, reset them, set boot pins, read their serial console and watch them with a camera. Engineers and AI agents
-use the stations to flash and test firmware on real hardware, through one controlled layer that leases each board
-to one user at a time, checks every action against the board's limits and records it in a journal.
+## Hello from HIL
 
-*Part of [Kokeb Labs](https://github.com/kokeb-labs). Kokeb (ኮከብ) means "star" in Amharic.*
+Hardware-in-the-loop for Kokeb Labs. A HIL station is a small computer wired to real boards: it can power them, reset
+them, read them and watch them. Engineers and AI agents use the stations to flash and test firmware on real hardware,
+one board at a time, inside that board's limits, with a record of what happened.
 
-## What is here
+## What lives here
 
-| Repository | What it is |
+| | | |
+| :---: | --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/station-dark.svg"><img src="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/station-light.svg" alt="" width="40" height="40"></picture> | [**Stations**](https://github.com/kokeb-labs-hil/hil-infrastructure) | The software that runs a bench of real boards, for people and agents alike |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/deck-dark.svg"><img src="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/deck-light.svg" alt="" width="40" height="40"></picture> | [**HIL Deck**](https://github.com/kokeb-labs-hil/hil-deck) | The app for people: every station and board at a glance, on the desktop or in a browser |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/depot-dark.svg"><img src="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/depot-light.svg" alt="" width="40" height="40"></picture> | [**Depot**](https://github.com/kokeb-labs-hil/hil-depot) | The reviewed catalogue of tools a station may use |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/pusher-dark.svg"><img src="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/pusher-light.svg" alt="" width="40" height="40"></picture> | [**Pusher**](https://github.com/kokeb-labs-hil/hil-pusher) | A small helper that presses a board's buttons on command |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/org-dark.svg"><img src="https://raw.githubusercontent.com/kokeb-labs-hil/.github/main/profile/icons/org-light.svg" alt="" width="40" height="40"></picture> | [**.github**](https://github.com/kokeb-labs-hil/.github) | This page and the community files every HIL repository shares |
+
+> **Early days.** The project repositories are private; members of the organization can open them. To join, ask a
+> lab admin. You need a GitHub account with two-factor authentication turned on.
+
+## The ecosystem
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/map-kokeb-labs-hil.dark.svg">
+  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/map-kokeb-labs-hil.svg"
+    width="100%"
+    alt="Map of the Kokeb Labs ecosystem: Kokeb Labs at the centre with its standards and shared tools,
+    surrounded by Platform, Drivers, Boards, HIL and Robotics. You are here: HIL.">
+</picture>
+
+## Travel the ecosystem
+
+| Organization | Come here to |
 | --- | --- |
-| [`hil-infrastructure`](https://github.com/kokeb-labs-hil/hil-infrastructure) | The station software: the daemon that alone touches hardware, the CLI, the MCP server for agents, the station dashboard, manifests and routines, the signed update path, the station image and installers, and `hil-hub` (the Deck's backend on the ops station) |
-| [`hil-depot`](https://github.com/kokeb-labs-hil/hil-depot) | The tool catalogue: one reviewed entry per tool version (where it came from, its licence, its hash). A merged, approved pull request is how a tool reaches every station; the lab signs it, nobody signs by hand |
-| [`hil-deck`](https://github.com/kokeb-labs-hil/hil-deck) | HIL Deck, the app for people: fleet board, each station's boards, decisions waiting on a person, who may do what. Desktop (Linux, macOS, Windows) or browser; it talks to the hub, and updates come from the lab, not from GitHub |
-| [`.github`](https://github.com/kokeb-labs-hil/.github) | This page, the community files every repository inherits, and the organisation's settings as code |
-
-The repositories are private. Members of the organisation can open them.
-
-## How the pieces fit
-
-```text
- people (HIL Deck, dashboard)        agents (MCP)
-            │                             │
-            ▼                             ▼
-        hil-hub ──────────────►  station gateway  ──►  hild  ──►  relays, GPIO, serial, cameras  ──►  boards
-     (ops station)                (lease, role,        (limits,
-                                   approval)            journal)
-                                                         ▲
-                       hil-depot ── signed tools ────────┘
-```
-
-- **Stations** run `hild`, the only process that drives hardware. Every request passes the gateway, a lease, the
-  board's safety gates and the provider, and each step is journaled.
-- **Agents** get one leased board at a time as tools over MCP. They can only do what the board's manifest marks as
-  verified, inside its limits.
-- **The depot** delivers vendor tools and drivers to stations. Each entry is reviewed in a pull request, then signed
-  by the lab's publisher; stations refuse anything whose hash or signature does not match.
-- **The Deck** is where a person sees the fleet, approves what needs a person, and manages their own devices and
-  keys.
-
-## Get access
-
-1. Ask a lab admin. You need a GitHub account with two-factor authentication turned on.
-2. The admin invites you to this organisation and adds you to one team. Teams match the lab's tailnet groups:
-
-   | Team | Can | Tailnet group |
-   | --- | --- | --- |
-   | `hil-devs` | Write on the HIL repositories: branches, pull requests, reviews | `group:hil-devs` |
-   | `hil-maintainers` | Also merge, manage issues and releases | `group:hil-maintainers` |
-   | `hil-admins` | Admin on the repositories | lab admins (Owner and Admin roles) |
-
-3. Station and depot access on the tailnet is a separate step; `hil-infrastructure/docs/team-access.md` has the
-   join and leave checklists.
+| [**Kokeb Labs**](https://github.com/kokeb-labs) | Meet us, read how we build, and start a project from our templates and tools |
+| [**Platform**](https://github.com/kokeb-labs-platform) | See the software our devices run on and the cloud that looks after them |
+| [**Drivers**](https://github.com/kokeb-labs-drivers) | Talk to a chip: open C++ drivers written to run on any microcontroller |
+| [**Boards**](https://github.com/kokeb-labs-boards) | Build on open hardware: development boards you can study, use and adapt |
+| [**HIL**](https://github.com/kokeb-labs-hil) · *you are here* | See how we test on real hardware, with benches people and agents share safely |
+| [**Robotics**](https://github.com/kokeb-labs-robotics) | Meet our tools to design, simulate and drive robots |
 
 ## Get involved
 
-| You want to | Go to |
+| You want to | Do this |
 | --- | --- |
-| Report a bug | An issue in the affected repository, with the bug form |
-| Report a station or hardware problem | The **Station or hardware problem** form |
-| Ask for a tool on the stations | The **Tool request** form in `hil-depot` |
-| Contribute a change | [Contributing](https://github.com/kokeb-labs-hil/.github/blob/main/CONTRIBUTING.md) |
-| Report a vulnerability | Privately, as the [security policy](https://github.com/kokeb-labs-hil/.github/blob/main/SECURITY.md) says |
+| Join the lab | Ask a lab admin for an invitation |
+| Ask for a tool on the stations | Open a **Tool request** in the Depot |
+| Report a bug or a station problem | Open an issue in the affected repository with its form |
+| Contribute | Read the [contributing guide](https://github.com/kokeb-labs-hil/.github/blob/main/CONTRIBUTING.md) |
 
-Never report a vulnerability in a public issue.
+---
+
+<sub>Kokeb (ኮከብ) means "star" in Amharic. Report security problems privately, as the
+[security policy](https://github.com/kokeb-labs-hil/.github/blob/main/SECURITY.md) says, never in a public issue.</sub>
