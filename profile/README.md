@@ -32,6 +32,18 @@ one board at a time, inside that board's limits, with a record of what happened.
 > **Early days.** The project repositories are private; members of the organization can open them. To join, ask a
 > lab admin. You need a GitHub account with two-factor authentication turned on.
 
+## How it works
+
+1. **A station describes its hardware.** Each board's controls (power, reset, boot mode) get plain names, so nobody
+   addresses a relay or a pin directly.
+2. **You lease a board.** A lease is yours alone until you release it or it expires.
+3. **One program acts.** Every request is checked against the lease and the board's limits before anything moves, and
+   the station keeps a record of it.
+4. **Agents use the same door.** An agent gets a leased board as a set of tools and can do no more than its lease
+   allows.
+5. **Tools arrive reviewed.** Flash and debug tools reach the stations only through a reviewed pull request in the
+   Depot, and stations check every file before they use it.
+
 ## The ecosystem
 
 <picture>
@@ -58,6 +70,7 @@ one board at a time, inside that board's limits, with a record of what happened.
 | You want to | Do this |
 | --- | --- |
 | Join the lab | Ask a lab admin for an invitation |
+| Try a station without hardware | Follow *Try it without hardware* in the Stations README |
 | Ask for a tool on the stations | Open a **Tool request** in the Depot |
 | Report a bug or a station problem | Open an issue in the affected repository with its form |
 | Contribute | Read the [contributing guide](https://github.com/kokeb-labs-hil/.github/blob/main/CONTRIBUTING.md) |
