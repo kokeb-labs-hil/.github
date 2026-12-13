@@ -29,7 +29,7 @@
           "description": "Catalogue of reviewed tool entries for HIL stations; the lab's publisher signs approved merges.",
           "topics": ["tool"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         },
         "hil-deck": {
           "kind": "app",
@@ -43,7 +43,7 @@
           "description": "HIL Pusher prototype: ESP32-C6 servo that presses a bench button, with text protocol, Python tools and MCP server.",
           "topics": ["firmware", "esp32", "motor", "usb"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         }
       }
     }
