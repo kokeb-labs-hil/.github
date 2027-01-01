@@ -38,6 +38,10 @@ in their pull request still needs one.
 
 To fix a missing sign-off on your branch: `git rebase --signoff <default branch>`, then force-push your branch.
 
+Genuine commits of the bots listed in
+[`ci-tools`](https://github.com/kokeb-labs/ci-tools/blob/main/tools/trusted_bots/bots.json) (Dependabot) need no
+sign-off on the pull requests those bots open.
+
 ## CI
 
 Every pull request must pass its repository's CI. Don't merge on red; fix the cause, or fix the check and say why.

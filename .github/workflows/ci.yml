@@ -1,5 +1,6 @@
 # Checks for this repository: Markdown, YAML, JSON, the settings script, and DCO sign-off from outside contributors.
-# Self-contained on purpose, like kokeb-labs/.github: it depends on no other repository.
+# The sign-off check is ci-tools' dco.yml, so the bot exemption is written once; nothing else here depends on
+# another repository.
 name: CI gate
 
 on:
@@ -44,55 +45,11 @@ jobs:
   dco:
     name: DCO
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      # Outside contributors sign off every commit. The pull request author's own commits need no sign-off when
-      # GitHub reports that author as an owner or member of the organisation (author_association, which a commit
-      # cannot claim) or the author is a listed maintainer (EXEMPT_LOGINS: GitHub reports a member whose membership
-      # is private as CONTRIBUTOR). A commit by anyone else in that pull request is still checked.
-      - name: Every commit is signed off by its author
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          ASSOCIATION: ${{ github.event.pull_request.author_association }}
-          EXEMPT_LOGINS: N3b3x
-          REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          exempt=false
-          case "$ASSOCIATION" in
-            OWNER|MEMBER) exempt=true ;;
-          esac
-          for l in $EXEMPT_LOGINS; do
-            if [ "$l" = "$PR_AUTHOR" ]; then
-              exempt=true
-            fi
-          done
-          bad=0
-          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
-            if [ "$exempt" = true ]; then
-              login="$(gh api "repos/$REPO/commits/$c" --jq '.author.login // ""')"
-              if [ -n "$login" ] && [ "$login" = "$PR_AUTHOR" ]; then
-                echo "$(git log -1 --format='%h %s' "$c"): by the pull request author ($ASSOCIATION), skipped"
-                continue
-              fi
-            fi
-            author="$(git log -1 --format='%an <%ae>' "$c")"
-            if ! git log -1 --format='%B' "$c" | grep -qiF "Signed-off-by: $author"; then
-              echo "::error::$(git log -1 --format='%h %s' "$c") has no 'Signed-off-by: $author'"
-              bad=1
-            fi
-          done
-          if [ "$bad" -ne 0 ]; then
-            echo "Fix with: git rebase --signoff $BASE && git push --force-with-lease"
-          fi
-          exit "$bad"
+    # ci-tools' check: the listed bots' genuine commits (Dependabot) need no sign-off.
+    uses: kokeb-labs/ci-tools/.github/workflows/dco.yml@474248d9c06f3105bd89f2e6051cbda168b007aa  # v1.38.0
+    permissions:
+      contents: read
+      pull-requests: read
 
   gate:
     name: gate
