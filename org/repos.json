@@ -29,7 +29,7 @@
           "description": "Catalogue of reviewed tool entries for HIL stations; the lab's publisher signs approved merges.",
           "topics": ["tool"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         },
         "hil-deck": {
           "kind": "app",
@@ -50,7 +50,7 @@
           "description": "HIL SD-MUX: switches a real microSD card between a HIL station and a device under test, for remote deploy and cold boot; in design.",
           "topics": ["sd-mux", "usb", "memory"],
           "homepage": "",
-          "required_checks": []
+          "required_checks": ["CI gate / gate"]
         }
       }
     }
